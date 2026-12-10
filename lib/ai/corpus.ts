@@ -525,6 +525,7 @@ function flagshipPassages(flagship: Flagship): Passage[] {
       ids.verification,
       lines(
         ...flagship.verification.suites.map((s) => `${s.value} ${s.label}. ${s.method}`),
+        ...(flagship.verification.measured ?? []).map((m) => `Measured: ${m.value} ${m.label}. ${m.method}`),
         `${L.verification.checks}: ${flagship.verification.checks.map(clause).join("; ")}.`,
         `${L.verification.notMeasured}: ${flagship.verification.notMeasured.join("; ")}. ${L.verification.notMeasuredLead}`,
       ),
@@ -726,7 +727,9 @@ function profilePassage(): Passage {
       `Flagship work at ${EMPLOYER}: ${flagships.map((f) => `${f.name} — ${clause(f.definition)} (${usageOf(f)})`).join("; ")}.`,
       ...flagships.map((f) => `His role on ${f.name}, in his words: “${firstSentence(f.credit.role)}”`),
       `How he builds, in his words: “${AGENT_DIRECTION}”`,
-      flagships.every((f) => f.stack.aws.length > 0) ? "Both flagship products are hosted on AWS." : null,
+      flagships.every((f) => f.stack.aws.length > 0)
+        ? `${flagships.length === 2 ? "Both" : "All"} flagship products are hosted on AWS.`
+        : null,
       `Public AI projects, each with a case study and public source: ${projects.map((p) => p.title).join(", ")}.`,
       `Open to: ${OPEN_ROLES.join("; ")}. ${NOTICE_LINE}.`,
       LOGISTICS,

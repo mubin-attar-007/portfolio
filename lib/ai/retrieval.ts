@@ -246,6 +246,8 @@ function words(text: string): string[] {
     .normalize("NFKD")
     .replace(/\p{M}/gu, "")
     .toLowerCase()
+    // "C#" would split to a lone "c" and be dropped: keep it one word.
+    .replace(/(^|[^a-z0-9])c#/g, "$1csharp")
     .split(/[^a-z0-9]+/)
     .filter((word) => word.length > 1);
 }

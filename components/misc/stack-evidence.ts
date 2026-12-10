@@ -44,6 +44,7 @@ const AWS_SHORT_NAMES = {
   "Amazon VPC": ["VPC"],
   "AWS IAM": ["IAM"],
   "AWS STS": ["STS"],
+  "Amazon Bedrock": ["Bedrock"],
 } as const satisfies Record<AwsService, readonly string[]>;
 
 /** Every product hosted on AWS also answers to the platform's own name. */

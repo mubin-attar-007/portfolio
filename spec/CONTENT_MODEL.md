@@ -282,7 +282,7 @@ feeds, the sitemap, and generated routes in production, and keeps it previewable
     deleted scale or availability claim, when code retypes a registry figure, or when static text
     (MDX, captions, `public/llms.txt`) quotes one that disagrees with the registry.
 - **Résumé — `content/resume.ts`:** the single source for `/resume`, `/skills`, the
-  assistant, and `public/Mubin_Attar_Resume.pdf`. Each featured project names its
+  assistant, and `public/Mubin_Attar_Applied_AI_Engineer.pdf`. Each featured project names its
   `slug`; the project record supplies the name, case-study path, and demo and source
   links, so a demo that goes down loses its résumé link in the same change. Each
   metric line is read from the registry with its scope and date and carries its own

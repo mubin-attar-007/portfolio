@@ -162,7 +162,7 @@ test("every live answer gets his profile as background", async () => {
   };
   await run(ask("How does TradePulse avoid look-ahead bias?"), { stream: capture });
   assert.match(instruction, /BACKGROUND/);
-  assert.match(instruction, /3\.5\+ years/);
+  assert.match(instruction, /4\+ years/);
   assert.match(instruction, /CareLTC/);
 });
 
@@ -777,7 +777,7 @@ test("a contact or hiring question offers the ways to reach him; a résumé ques
   assert.deepEqual(
     (dataOf(cv.body as Event[], "actions")!.actions as { kind: string; href: string }[]).map((a) => [a.kind, a.href]),
     [
-      ["resume-pdf", "/Mubin_Attar_Resume.pdf"],
+      ["resume-pdf", "/Mubin_Attar_Applied_AI_Engineer.pdf"],
       ["resume", "/resume"],
     ],
   );

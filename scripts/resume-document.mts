@@ -1,6 +1,6 @@
 /**
  * resume-document — the résumé as one standalone HTML document: the exact
- * input `build-resume-pdf.mts` prints to /public/Mubin_Attar_Resume.pdf.
+ * input `build-resume-pdf.mts` prints to /public/Mubin_Attar_Applied_AI_Engineer.pdf.
  *
  * It is kept apart from the printer so `test/resume-pdf.test.mts` can render
  * the same document without a browser and prove the committed PDF is current:
@@ -39,7 +39,7 @@ import { flagshipHref, flagships } from "../content/flagship/index.ts";
 import { SITE, STATUS } from "../config/site.ts";
 
 /** Where the printer writes the PDF, and the lock that records its input. */
-export const RESUME_PDF_PATH = fileURLToPath(new URL("../public/Mubin_Attar_Resume.pdf", import.meta.url));
+export const RESUME_PDF_PATH = fileURLToPath(new URL("../public/Mubin_Attar_Applied_AI_Engineer.pdf", import.meta.url));
 export const RESUME_PDF_LOCK_PATH = fileURLToPath(new URL("./resume-pdf.lock.json", import.meta.url));
 
 /** The lock's shape: the document the PDF was printed from, and the PDF itself. */
@@ -94,15 +94,15 @@ export const PHONE = {
 export const RESUME_PDF_INFO = {
   title: `${SITE.name} — ${SITE.role} — Résumé`,
   author: SITE.name,
-  subject: `Résumé of ${SITE.name}, ${SITE.role}: LLM applications, RAG and agents, evaluation and guardrails, and production software on AWS.`,
+  subject: `Résumé of ${SITE.name}, ${SITE.role}: generative AI, RAG, AI agents and LLM evaluation, and production software on AWS.`,
   keywords: [
     SITE.role,
     "AI Engineer",
-    "LLM applications",
+    "generative AI",
     "RAG",
-    "agents",
-    "evaluation",
-    "guardrails",
+    "AI agents",
+    "LLM evaluation",
+    "Amazon Bedrock",
     "Claude",
     "Python",
     "TypeScript",
@@ -136,7 +136,7 @@ const link = (href: string, label: string): string => `<a href="${esc(href)}">${
 const SEP = " · ";
 
 /**
- * A number stays on the line of the word it counts ("200+ users", "3.5+
+ * A number stays on the line of the word it counts ("200+ users", "4+
  * years", "5–10 users"), by styling, not by a no-break space: the text an ATS
  * extracts keeps ordinary spaces.
  */

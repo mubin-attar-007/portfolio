@@ -1,5 +1,5 @@
 /**
- * build-resume-pdf — regenerate /public/Mubin_Attar_Resume.pdf from the SINGLE
+ * build-resume-pdf — regenerate /public/Mubin_Attar_Applied_AI_Engineer.pdf from the SINGLE
  * source of truth (content/resume.ts + config/site.ts + the flagship records +
  * the eval registry), so the site and the PDF can never drift. Run
  * `npm run build:resume` (Node 24 strips the TS types natively; the alias

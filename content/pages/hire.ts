@@ -12,7 +12,7 @@ const NOTICE_TERM = `Notice period: ${STATUS.noticePeriod}`;
 
 /**
  * /hire copy (spec/prototype/hire.html, approved and fact-checked). Figures are
- * the approved facts (SPEC §2): 3.5+ years; the flagship products' names and
+ * the approved facts (SPEC §2): 4+ years; the flagship products' names and
  * count from content/flagship (their usage figures live on their own pages);
  * the public project count from content/projects.ts.
  */
@@ -50,7 +50,7 @@ export const hirePage = {
     title: "Production work, in use and in public",
     body: `${FLAGSHIP_NAMES}, three products from my work at ${EMPLOYER}, are in use. The public AI systems come with source, recordings and the method behind every result.`,
     stats: [
-      { label: "In software engineering", value: "3.5+ yrs", source: { label: "Résumé", href: "/resume" } },
+      { label: "In software engineering", value: "4+ yrs", source: { label: "Résumé", href: "/resume" } },
       { label: "Products in use", value: String(flagships.length), source: { label: "The products", href: "/work#flagship" } },
       { label: "Public AI systems", value: String(projects.length), source: { label: "The work", href: "/work" } },
       { label: "Time zone", value: "UTC+5:30" },

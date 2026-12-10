@@ -227,6 +227,10 @@ export const DBWHISPER_EVIDENCE = {
     ratio: formatRatio(POLICY.score),
     /** Deny runs in the corpus (cases × the dialects each lists). */
     runs: POLICY.score.scored,
+    /** Every case-and-dialect run, and the allow and needs-approval runs beside the deny runs. */
+    totalRuns: POLICY_RUNS,
+    allowRuns: POLICY_CORPUS.runs.allow,
+    approvalRuns: POLICY_CORPUS.runs.needsApproval,
     label: "adversarial SQL deny cases denied by the policy engine",
     kind: "Deterministic policy test, not model accuracy",
   },

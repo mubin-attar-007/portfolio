@@ -7,14 +7,14 @@ export const aboutPage = {
   meta: {
     title: "About",
     description:
-      "Mubin Attar, Applied AI Engineer: 3.5+ years in software engineering, where I've worked, and the three rules I hold every project to.",
+      "Mubin Attar, Applied AI Engineer: 4+ years in software engineering, where I've worked, and the three rules I hold every project to.",
   },
   hero: {
     title: "From healthcare workflows to AI products",
     /** The lead, split so the two highlighted phrases render in white. */
     lead: [
       { text: "I'm an applied AI engineer with " },
-      { text: "3.5+ years", strong: true },
+      { text: "4+ years", strong: true },
       { text: " in software engineering and a production-AI focus since 2024. I work across the whole system, from data pipelines and retrieval to " },
       { text: "the interface people use", strong: true },
       { text: "." },

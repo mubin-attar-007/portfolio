@@ -29,7 +29,7 @@ const TOC_ITEMS = [S.summary, S.experience, S.projects, S.skills, S.education].m
 const periodStart = (period: string): string => period.slice(0, 4);
 
 /**
- * /resume — the same facts as /public/Mubin_Attar_Resume.pdf and LinkedIn, from
+ * /resume — the same facts as /public/Mubin_Attar_Applied_AI_Engineer.pdf and LinkedIn, from
  * one source (content/resume.ts), in the Clerk document layout: a header with
  * the download, then a body column beside a sticky table of contents.
  *

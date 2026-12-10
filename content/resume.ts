@@ -4,7 +4,7 @@ import { AWS, USAGE } from "./flagship/shared";
 import { projectBySlug } from "./projects";
 
 /**
- * Résumé content — the single source of truth mirrored by /public/Mubin_Attar_Resume.pdf
+ * Résumé content — the single source of truth mirrored by /public/Mubin_Attar_Applied_AI_Engineer.pdf
  * (regenerated from this data with `npm run build:resume`) and LinkedIn. Site,
  * PDF, and LinkedIn must carry identical facts (launch checklist). Every metric
  * here is real and backed on the site (see /evals and the case studies) — no
@@ -68,13 +68,14 @@ type ResumeProjectEntry = {
 const PROJECTS = [
   {
     slug: "dbwhisper",
-    tagline: "Text-to-SQL agent on LangGraph with fail-closed validation",
+    tagline: "Text-to-SQL agent",
     detail:
-      "One controlled workflow with validation, human-approval and repair paths; capability-aware model routing with fallback and circuit breakers; Prometheus metrics.",
+      "A LangGraph agent that retrieves schemas, generates and repairs SQL and runs approved queries read-only, with durable checkpoints and six-provider fallback.",
     metrics: [
       {
-        // The registry's scope words, whole; the label shortened to fit one line.
-        text: `${policy.ratio} adversarial SQL deny cases denied — ${policy.kind.toLowerCase()} (${formatDate(policy.date)})`,
+        // Every count is the registry's; the policy corpus runs in four dialects
+        // (PostgreSQL, MySQL, SQL Server and SQLite), and its scope words come whole.
+        text: `${policy.totalRuns} policy tests in four dialects: ${policy.runs}/${policy.runs} prohibited blocked, ${policy.allowRuns} allowed, ${policy.approvalRuns} held for approval — ${policy.kind.toLowerCase()} (${formatDate(policy.date)})`,
         method: policy.anchor,
         topic: "policy-corpus result",
       },
@@ -83,8 +84,9 @@ const PROJECTS = [
   },
   {
     slug: "tradepulse",
-    tagline: "Backtesting platform with a grounded AI copilot",
-    detail: "AI-drafted, validated strategy specs run on a deterministic engine: position sizing, risk limits, no look-ahead.",
+    tagline: "AI-assisted backtesting",
+    detail:
+      "A copilot turns trading ideas into testable strategies; a test that triples future prices proves earlier results never change.",
     metrics: [
       {
         text: `Look-ahead canary + cash-conservation tests green (${formatDate(tradepulseCanary.date)})`,
@@ -111,22 +113,22 @@ function withProjectRecord(entry: ResumeProjectEntry) {
 }
 
 /**
- * The AWS services the skills line names: ten, behind nine labels, that AI
- * Engineer postings ask for, chosen from the seventeen the flagship products
- * run on (each case study lists its full set). The image registry, the load
- * balancer and the CDN are left to the case studies, so the line fits one line
- * of the page at a readable size. Each label stands for services in the shared
- * register, and test/resume-pdf.test.mts proves every one is in a flagship's
- * stack, so the line can name nothing the products do not use.
+ * The AWS services the skills line names: nine that AI Engineer postings ask
+ * for, chosen from the eighteen the flagship products run on (each case study
+ * lists its full set), Amazon Bedrock first (Bench Discovery's re-ranker). Each
+ * label stands for services in the shared register, and
+ * test/resume-pdf.test.mts proves every one is in a flagship's stack, so the
+ * line can name nothing the products do not use. AWS Lambda runs the EHR
+ * automation, not a flagship, so it is named in that experience line instead.
  */
 export const RESUME_AWS = [
-  { label: "ECS (Fargate)", services: [AWS.ecs, AWS.fargate] },
+  { label: "Amazon Bedrock", services: [AWS.bedrock] },
+  { label: "ECS", services: [AWS.ecs] },
+  { label: "Fargate", services: [AWS.fargate] },
   { label: "RDS", services: [AWS.rds] },
   { label: "S3", services: [AWS.s3] },
-  { label: "Cognito", services: [AWS.cognito] },
-  { label: "KMS", services: [AWS.kms] },
-  { label: "Secrets Manager", services: [AWS.secrets] },
   { label: "IAM", services: [AWS.iam] },
+  { label: "KMS", services: [AWS.kms] },
   { label: "CloudWatch", services: [AWS.cloudwatch] },
   { label: "CloudFormation", services: [AWS.cloudformation] },
 ] as const;
@@ -154,24 +156,24 @@ export const resume = {
     source: "source",
     method: "method",
   },
-  summary: `Applied AI Engineer with 3.5+ years in software engineering: LLM applications, RAG, agents, evals and guardrails. Sole engineer of Bench Discovery (${USAGE["bench-discovery"].sentence}): an AWS web platform and a Windows app. Lead engineer for CareLTC (${USAGE.careltc.short}): iOS and Android apps, NestJS API on AWS.`,
   /**
-   * Six groups, one line each in the PDF (AI engineering two), of the terms
-   * AI Engineer postings search for. "LLM applications" and "guardrails" lead
-   * the summary, so this list does not repeat them; how DBWhisper routes
-   * models and is evaluated is in its project line.
+   * The experience statement ("4+ years": 4 years and 1 month as of December
+   * 2026, the owner's figure; 2022 – 2024 at Linescripts, then Sevina) leads,
+   * with the brand role; the assistant's profile opens with this sentence.
    */
+  summary:
+    "Applied AI Engineer with 4+ years in software engineering, focused on generative AI since 2024. Shipped three products for legal and healthcare teams and built an open-source agent that checks SQL before it runs.",
+  /** Six groups, one line each in the PDF, of the terms AI Engineer postings search for. */
   skills: [
     {
       group: "AI engineering",
-      items:
-        "RAG, agents (LangGraph), tool use, embeddings (pgvector), evaluation, prompt engineering, Claude and OpenAI APIs, AI-assisted development (Claude Code) with review and release gates",
+      items: "Claude and OpenAI APIs, AI agents, LangGraph, RAG, tool calling, embeddings, LLM evaluation",
     },
-    { group: "Languages", items: "Python, TypeScript, JavaScript, SQL, C# (.NET, WPF)" },
-    { group: "Frameworks", items: "FastAPI, Django REST Framework, NestJS, Node.js, Next.js, React, React Native (Expo)" },
-    { group: "Data and ML", items: "PostgreSQL (row-level security), SQL Server, Redis, ETL, pandas, scikit-learn, XGBoost" },
+    { group: "Languages", items: "Python, SQL, TypeScript, JavaScript, C#" },
+    { group: "Frameworks", items: "FastAPI, Django REST Framework, NestJS, Next.js, React, React Native, .NET" },
+    { group: "Data and ML", items: "PostgreSQL, pgvector, SQL Server, Redis, pandas, scikit-learn, XGBoost" },
     { group: "Cloud (AWS)", items: RESUME_AWS.map((service) => service.label).join(", ") },
-    { group: "DevOps, CI/CD and testing", items: "Docker, GitHub Actions, canary deploys, pytest, Vitest, Playwright, contract tests" },
+    { group: "DevOps & testing", items: "Docker, GitHub Actions, CI/CD, canary deployments, Prometheus, pytest, Playwright" },
   ],
   experience: [
     {
@@ -179,13 +181,16 @@ export const resume = {
       org: "Sevina Technologies",
       period: "2024 – present",
       place: "Ahmedabad",
+      // The two Bench Discovery figures are documented, with sample, method and
+      // date, in its case study's "Measured results" (content/flagship/bench-discovery.ts).
       points: [
-        "Designed, built and maintain Bench Discovery for legal document review: a multi-tenant web platform on AWS (Next.js, FastAPI, PostgreSQL), and a Windows app (C#, .NET, WPF) that triages and redacts on the PC.",
-        "Built the web platform's RAG assistant (Claude, pgvector): grounded answers cite the page, row or paragraph, a sentence without a source is marked, AI findings stay labelled, and a spend cap gates every call.",
-        `Lead engineer for CareLTC (${USAGE.careltc.short}), NFC room rounds for long-term care: iOS and Android apps (React Native), a NestJS API on AWS and an admin portal, working directly with care staff and admins.`,
-        "Made check-ins require a physical NFC tap, built the alerting pipeline (grouped push, reminders, escalation) and shipped App Store and Google Play releases, keeping older builds working.",
-        `Lead the AI team: EHR automation (45 Playwright tasks on AWS Lambda; I built its Word clinical reports) and SignFlow (${USAGE.signflow.sentence}), e-signatures with PKI-signed, timestamped PDFs and encrypted patient data.`,
-        "Built SQL Server clinical pipelines, MDS decision support (HIPPS/PDPM) and LLM document tools.",
+        "Designed and shipped Bench Discovery as the sole engineer: a multi-tenant legal review platform on AWS (FastAPI, Next.js) and a C# desktop app for offline redaction.",
+        "Built hybrid RAG (keyword search and pgvector) citing the exact page, row or paragraph; gave Claude read-only tools, isolated clients with PostgreSQL row-level security and budget-checked every model call.",
+        "Raised the share of evidence reaching the model from 60.7% to 88.8% on 200 LegalBench-RAG questions by adding document names and using Cohere on Amazon Bedrock to rerank 75 passages per query.",
+        "Made 1,467 pages searchable and citable in 17.5 minutes in an AWS GPU trial: workers read with PaddleOCR and help index, with a bounded wait when the encoder is busy.",
+        `Lead engineer for CareLTC (${USAGE.careltc.short}): worked directly with care staff to ship it on iOS and Android, and led NFC room check-ins and missed-round alerts (React Native, NestJS).`,
+        "Lead Sevina's AI team, which automated 45 electronic health record tasks with Playwright on AWS Lambda. Built SQL Server pipelines for clinical reports and nursing assessments.",
+        `Designed SignFlow and led its rollout to ${USAGE.signflow.sentence}. Secured patient documents with encryption, single-use signing links and timestamped PDF signatures.`,
       ],
     },
     {
@@ -194,7 +199,7 @@ export const resume = {
       period: "2022 – 2024",
       place: "Pune",
       points: [
-        "Built a hospital management system and e-commerce platforms in Python, Django and DRF REST APIs.",
+        "Developed Python applications and REST APIs for hospital management and e-commerce using Django.",
       ],
     },
   ],
@@ -209,5 +214,5 @@ export const resume = {
     school: "Savitribai Phule Pune University",
     year: "2021 · CGPA 8.0",
   },
-  pdf: "/Mubin_Attar_Resume.pdf",
+  pdf: "/Mubin_Attar_Applied_AI_Engineer.pdf",
 } as const;

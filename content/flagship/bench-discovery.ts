@@ -444,6 +444,21 @@ export const benchDiscovery: Flagship = {
         method: "The full suite in Release on an unmodified export, run on 17 Nov 2026: 250 test classes in 15 min 21 s.",
       },
     ],
+    // From the project's own measurement records (19–20 Nov and 9–10 Dec 2026).
+    measured: [
+      {
+        value: "60.7% → 88.8%",
+        label: "of a public legal benchmark's marked evidence reaching the model",
+        method:
+          "LegalBench-RAG: 200 expert-marked questions over 194 public contracts and agreements, through the live retrieval code. 60.7% before any change (19 Nov 2026); 88.8% with document names and a Cohere Rerank 3.5 re-ranker on Amazon Bedrock reading 75 candidates a question (20 Nov 2026). Public data, not customer documents.",
+      },
+      {
+        value: "17.5 min",
+        label: "from upload to searchable and citable, 1,467 pages",
+        method:
+          "One AWS qualification run in December 2026 on 191 public and synthetic documents: GPU workers read with PaddleOCR and help index, with a bounded wait when the encoder is busy. The configuration is selected for production, not yet live.",
+      },
+    ],
     checks: [
       "Web tiers: diff-selected tests on every change, tests inside the built images before a deploy, a canary verified live, and a full run from source at each milestone",
       "Tests over the compiled binaries: no networking type in processing, exactly one HTTPS address in licensing, and a positive control so a broken reader cannot pass",
@@ -833,7 +848,7 @@ public void RaiseFloorTo(DateTime utc)
         items: ["C# on .NET", "WPF", "PdfPig and PDFium", "Tesseract OCR", "Whisper.net", "SQLite", "xUnit", "Inno Setup"],
       },
     ],
-    aws: [AWS.ecs, AWS.fargate, AWS.ecr, AWS.alb, AWS.rds, AWS.s3, AWS.kms, AWS.parameters, AWS.cloudtrail, AWS.cloudwatch, AWS.iam, AWS.sts],
+    aws: [AWS.ecs, AWS.fargate, AWS.ecr, AWS.alb, AWS.rds, AWS.s3, AWS.kms, AWS.parameters, AWS.cloudtrail, AWS.cloudwatch, AWS.iam, AWS.sts, AWS.bedrock],
   },
   card: {
     body: "Lets a team review document sets on the web with answers that cite the page, and triages, redacts and searches them on the PC.",

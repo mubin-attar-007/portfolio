@@ -6,7 +6,7 @@ import styles from "./stats-row.module.css";
 export type Stat = {
   /** What the figure is ("In software engineering"). */
   label: string;
-  /** The figure itself ("3.5+ yrs"), from content — never invented. */
+  /** The figure itself ("4+ yrs"), from content — never invented. */
   value: string;
   /** Where the figure is backed: its method or its page. */
   source?: { label: string; href: string };

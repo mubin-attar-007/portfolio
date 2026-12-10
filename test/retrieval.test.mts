@@ -184,7 +184,7 @@ test("the profile uses the site's canonical identity, employment records and fla
   const passages = allPassages();
   const profile = passages.find((passage) => passage.id === "profile-summary");
   assert.ok(profile?.text.includes(SITE.role));
-  assert.ok(profile?.text.includes("3.5+ years"));
+  assert.ok(profile?.text.includes("4+ years"));
   for (const flagship of flagships) assert.ok(profile?.text.includes(USAGE[flagship.slug].sentence), flagship.slug);
   assert.ok(profile?.text.includes(SITE.email));
   assert.ok(passages.find((p) => p.id === "resume-document")?.text.includes(resume.summary));

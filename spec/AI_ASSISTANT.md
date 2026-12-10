@@ -72,7 +72,7 @@ changes in the index with it. Nothing is written for the assistant except the FA
 - **Public projects** — one overview per project from `content/projects.ts` and its résumé
   entry (definition, summary, stack, metrics with their methods, status, demo link or "no
   demo link while offline", source link), and its case study chunked by `##` heading.
-- **His profile** (`profile-summary`) — role and 3.5+ years (the résumé summary's first
+- **His profile** (`profile-summary`) — role and 4+ years (the résumé summary's first
   sentence), his job title and previous role, the flagships with their usage and his credit
   in his words, the line on directing AI coding agents, "both hosted on AWS", the public
   projects, the roles he is open to, his notice period and where he works, location, email,
