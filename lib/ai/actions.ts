@@ -19,7 +19,7 @@ import type { Intent } from "./intent";
  * because the panel may not import content; test/assistant-citations.test.mts
  * fails if they differ.
  */
-export const RESUME_PDF = "/Mubin_Attar_Resume.pdf";
+export const RESUME_PDF = "/Mubin_Attar_Applied_AI_Engineer.pdf";
 
 /** The fixed actions, by kind. A booking link exists only while the site has one. */
 const FIXED: Partial<Record<Exclude<ActionKind, "case-study">, AssistantAction>> = {

@@ -73,4 +73,5 @@ export const AWS = {
   vpc: "Amazon VPC",
   iam: "AWS IAM",
   sts: "AWS STS",
+  bedrock: "Amazon Bedrock",
 } as const satisfies Record<string, AwsService>;

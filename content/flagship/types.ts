@@ -199,7 +199,8 @@ export type AwsService =
   | "AWS CloudFormation"
   | "Amazon VPC"
   | "AWS IAM"
-  | "AWS STS";
+  | "AWS STS"
+  | "Amazon Bedrock";
 
 export type StackGroup = { label: string; items: readonly string[] };
 
@@ -253,6 +254,11 @@ export type Flagship = {
   decisions: readonly Decision[];
   verification: {
     suites: readonly TestSuite[];
+    /**
+     * Results measured on public or synthetic data (a benchmark, a timed run),
+     * each with its sample, method and date: not test counts, so not suites.
+     */
+    measured?: readonly TestSuite[];
     checks: readonly string[];
     notMeasured: readonly string[];
   };

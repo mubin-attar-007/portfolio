@@ -84,7 +84,7 @@ test("it links every static page and feed the app serves", () => {
   assert.ok(routes.includes("/work") && routes.includes("/rss.xml"), `the app directory was read: ${routes.join(", ")}`);
   const missing = routes.filter((path) => !links(url(path)));
   assert.deepEqual(missing, [], `public/llms.txt is missing: ${missing.join(", ")}`);
-  assert.ok(links(url("/Mubin_Attar_Resume.pdf")), "the résumé PDF is linked");
+  assert.ok(links(url("/Mubin_Attar_Applied_AI_Engineer.pdf")), "the résumé PDF is linked");
 });
 
 test("it lists every flagship case study with its usage figure, in the approved wording only", () => {

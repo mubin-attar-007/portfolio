@@ -560,7 +560,7 @@ in `content/pages/<page>.ts` (spec/CONTENT_MODEL.md §5).
   name, no attribution by git history, and no colleague named. Their status is "In
   use", never a frequency such as "daily" that no record supports
   ([ADR-019](./spec/decisions/ADR-019-named-flagship-case-studies.md)).
-- Experience is "3.5+ years"; the availability line is `STATUS.text` in
+- Experience is "4+ years" (4 years and 1 month in December 2026, the owner's figure); the availability line is `STATUS.text` in
   `config/site.ts`, never retyped.
 
 ---

@@ -37,7 +37,7 @@ test("only pages of this site are link targets", () => {
   ]) {
     assert.ok(isSitePath(href), href);
   }
-  for (const href of ["https://evil.example", "//evil.example", "javascript:alert(1)", "/work/../admin", "/api/chat", "/work/DBWhisper", "/evals#x y", "", "/", "/Mubin_Attar_Resume.pdf"]) {
+  for (const href of ["https://evil.example", "//evil.example", "javascript:alert(1)", "/work/../admin", "/api/chat", "/work/DBWhisper", "/evals#x y", "", "/", "/Mubin_Attar_Applied_AI_Engineer.pdf"]) {
     assert.ok(!isSitePath(href), href);
   }
   assert.equal(pagePath("/evals#dbwhisper-spider"), "/evals");

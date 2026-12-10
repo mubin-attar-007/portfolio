@@ -81,6 +81,7 @@ export const FLAGSHIP_LABELS = {
       kicker: "Verification",
       title: "How it is checked",
       suites: "Test suites",
+      measured: "Measured results",
       checks: "Checks and gates",
       notMeasured: "Not measured",
       notMeasuredLead: "No figure is published for these. None is implied.",

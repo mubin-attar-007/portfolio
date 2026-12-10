@@ -65,6 +65,8 @@ const nextConfig: NextConfig = {
       { source: "/timeline", destination: "/about", permanent: true },
       { source: "/changelog", destination: "/now", permanent: true },
       { source: "/cv", destination: "/resume", permanent: true },
+      // The résumé PDF's old name, still in links shared before 10 Dec 2026.
+      { source: "/Mubin_Attar_Resume.pdf", destination: "/Mubin_Attar_Applied_AI_Engineer.pdf", permanent: true },
       { source: "/work/field/records-triage", destination: "/work/bench-discovery", permanent: true },
       { source: "/work/field/nfc-room-rounds", destination: "/work/careltc", permanent: true },
       { source: "/work/crownwager", destination: "/work", permanent: true },

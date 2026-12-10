@@ -161,7 +161,7 @@ export const SHORT_QUESTIONS: TestQuestion[] = [
   { question: "What is his GitHub?", expectedSource: "Contact", mustMention: ["github.com"] },
   { question: "Does he know Docker?", expectedSource: skillGroupOf("Docker"), mustMention: ["Docker"] },
   { question: "Does Mubin have AWS experience?", expectedSource: "Skills — AWS", mustMention: ["Amazon"] },
-  { question: "Does he know prompt engineering?", expectedSource: skillGroupOf("prompt engineering"), mustMention: ["prompt engineering"] },
+  { question: "Does he know tool calling?", expectedSource: skillGroupOf("tool calling"), mustMention: ["tool calling"] },
   { question: "What has he written?", expectedSource: "Writing — essays, guides and notes", mustMention: ["Essay:"] },
   { question: "What is he working on now?", expectedSource: "Now", mustMention: ["Building now"] },
   { question: "What does he not claim?", expectedSource: "Trust", mustMention: ["not claimed"] },

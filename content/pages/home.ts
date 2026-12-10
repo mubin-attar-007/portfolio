@@ -260,7 +260,7 @@ export const FACTS = {
   play: "Play the facts",
   sets: [
     [
-      { value: "3.5+ years", note: "in software engineering" },
+      { value: "4+ years", note: "in software engineering" },
       { value: `${USAGE.careltc.figure} users`, note: `CareLTC, ${USAGE.careltc.label.replace(/^users /, "")}` },
       { value: `${USAGE["bench-discovery"].figure} users`, note: `Bench Discovery, ${USAGE["bench-discovery"].label.replace(/^users /, "")}` },
       { value: "iOS and Android", note: "shipped through store review" },

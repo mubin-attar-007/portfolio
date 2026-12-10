@@ -1,4 +1,4 @@
-// Keeps public/Mubin_Attar_Resume.pdf current, readable by résumé-screening
+// Keeps public/Mubin_Attar_Applied_AI_Engineer.pdf current, readable by résumé-screening
 // software, and honest. The PDF is printed from one HTML document
 // (scripts/resume-document.mts), and `npm run build:resume` records that
 // document's hash and the PDF's hash in scripts/resume-pdf.lock.json.
@@ -65,7 +65,7 @@ const normal = (href: string): string => new URL(href).href;
 
 test("the committed PDF was printed from the current résumé data", () => {
   assert.equal(lock.htmlSha256, sha256(html), `the résumé changed since the PDF was printed — ${REGENERATE}`);
-  assert.equal(lock.pdfSha256, sha256(pdf), `public/Mubin_Attar_Resume.pdf is not the file the generator wrote — ${REGENERATE}`);
+  assert.equal(lock.pdfSha256, sha256(pdf), `public/Mubin_Attar_Applied_AI_Engineer.pdf is not the file the generator wrote — ${REGENERATE}`);
 });
 
 test("the PDF is one A4 page with its document properties set", () => {
@@ -147,11 +147,14 @@ test("the facts are the approved ones, in the owner's words", () => {
   assert.ok(text.includes(SITE.role), "the headline is the brand role");
   // The brand role and the employment title are both true and stay distinct (ADR-015).
   assert.ok(text.includes("AI/ML Engineer — Sevina Technologies"), "the job title the employer gave");
-  assert.ok(text.includes("3.5+ years"), "experience, as approved");
-  assert.ok(text.includes(USAGE["bench-discovery"].sentence), "Bench Discovery's usage, word for word");
+  assert.ok(text.includes("4+ years"), "experience, as approved");
+  // Bench Discovery's usage figure is optional on the résumé; when it appears, it is word for word.
+  if (text.includes(USAGE["bench-discovery"].figure)) {
+    assert.ok(text.includes(USAGE["bench-discovery"].sentence), "Bench Discovery's usage, word for word");
+  }
   assert.ok(text.includes(USAGE.careltc.short), "CareLTC's usage, word for word");
   // The credits in the résumé's register: sole engineer of one, lead engineer for the other.
-  assert.ok(text.includes("Sole engineer of Bench Discovery"), "Bench Discovery's credit");
+  assert.ok(text.includes("Bench Discovery as the sole engineer"), "Bench Discovery's credit");
   assert.ok(text.includes(`Lead engineer for CareLTC (${USAGE.careltc.short})`), "CareLTC's credit");
   const banned = [
     /forward[- ]deployed|\bFDE\b/i,
@@ -183,4 +186,19 @@ test("every AWS service the skills name runs in a flagship's stack", () => {
   }
   const cloud = resume.skills.find((group) => group.group === "Cloud (AWS)");
   assert.equal(cloud?.items, RESUME_AWS.map((service) => service.label).join(", "), "the skills line names exactly the selection");
+});
+
+test("every Bench Discovery figure on the résumé is documented in its case study's measured results", () => {
+  // No résumé number the portfolio cannot defend: each sits, with its sample,
+  // method and date, in content/flagship/bench-discovery.ts.
+  const bench = flagships.find((flagship) => flagship.slug === "bench-discovery");
+  const measured = (bench?.verification.measured ?? []).map((m) => `${m.value} ${m.label} ${m.method}`).join(" ");
+  const benchLines = resume.experience[0]!.points.filter((point) => /LegalBench|searchable and citable/.test(point));
+  assert.equal(benchLines.length, 2, "the two measured Bench Discovery lines");
+  for (const line of benchLines) {
+    for (const figure of line.match(/\d[\d,.]*(?:%| minutes)?/g) ?? []) {
+      const bare = figure.replace(/ minutes$/, "");
+      assert.ok(measured.includes(bare), `"${figure}" in "${line.slice(0, 50)}…" is not in the case study's measured results`);
+    }
+  }
 });

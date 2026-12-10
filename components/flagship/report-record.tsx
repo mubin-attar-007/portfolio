@@ -234,6 +234,17 @@ export function VerificationSection({ flagship }: { flagship: Flagship }) {
           </li>
         ))}
       </ul>
+      {flagship.verification.measured && flagship.verification.measured.length > 0 && (
+        <ul className={styles.suites} aria-label={v.measured}>
+          {flagship.verification.measured.map((result) => (
+            <li key={result.label} className={styles.suite}>
+              <span className={styles.suiteValue}>{result.value}</span>
+              <span className={styles.suiteLabel}>{result.label}</span>
+              <span className={styles.suiteMethod}>{result.method}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       <div className={styles.twoCol}>
         <div>
           <h3 className={styles.boxTitle}>{v.checks}</h3>

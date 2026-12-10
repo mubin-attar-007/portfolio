@@ -12,6 +12,9 @@ descriptor (Context), "keep proof scoped" (decision 3), the kept depth and route
 *Amended 2026-11-17:* the approved experience statement is now "3.5+ years"
 (`content/resume.ts`, `content/site.ts`, `content/faq.json`, `public/llms.txt`).
 
+*Amended 2026-12-10:* the experience statement is now "4+ years" (4 years and 1 month in
+December 2026, the owner's figure), everywhere the earlier one appeared.
+
 ## Context
 
 The homepage repeated reliability claims through a large product mock-up,
