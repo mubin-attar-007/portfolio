@@ -222,7 +222,7 @@ function hasFact(text: string, fact: Fact): boolean {
 
 const describe = (fact: Fact): string => (typeof fact === "string" ? fact : String(fact));
 
-/** Every number an answer states: "3.5+", "200+", "101/139", "65.2%", "2024". */
+/** Every number an answer states: "4+", "200+", "101/139", "65.2%", "2024". */
 const NUMBER = /\d+(?:[.,/]\d+)*(?:\+|%)?/g;
 
 /** A label that leaks the inside of a source: a file path or a code file. */

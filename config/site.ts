@@ -27,7 +27,7 @@ export const SITE = {
   location: "Ahmedabad, India",
   socials: {
     github: "https://github.com/mubin-attar-007",
-    linkedin: "https://www.linkedin.com/in/mubin-attar-53223716a",
+    linkedin: "https://www.linkedin.com/in/mubinattar",
     huggingface: "https://huggingface.co/mubin-attar",
   },
 } as const;
