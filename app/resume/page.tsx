@@ -25,8 +25,16 @@ export const metadata: Metadata = pageMetadata({
 const S = resumePage.sections;
 const TOC_ITEMS = [S.summary, S.experience, S.projects, S.skills, S.education].map(({ id, label }) => ({ id, label }));
 
-/** "2024 – present" → "2024": the machine-readable start of a period. */
-const periodStart = (period: string): string => period.slice(0, 4);
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "Apr 2024 – present" → "2024-04" ("2024 – present" → "2024"): the machine-readable start of a period. */
+function periodStart(period: string): string {
+  const match = /^(?:([A-Z][a-z]{2}) )?(\d{4})/.exec(period);
+  if (!match) throw new Error(`resume: unreadable period "${period}".`);
+  const [, month, year] = match;
+  const index = month ? MONTHS.indexOf(month) : -1;
+  return index >= 0 ? `${year}-${String(index + 1).padStart(2, "0")}` : year!;
+}
 
 /**
  * /resume — the same facts as /public/Mubin_Attar_Applied_AI_Engineer.pdf and LinkedIn, from
