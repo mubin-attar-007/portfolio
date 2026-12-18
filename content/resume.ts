@@ -70,7 +70,7 @@ const PROJECTS = [
     slug: "dbwhisper",
     tagline: "Text-to-SQL agent",
     detail:
-      "A LangGraph agent that retrieves schemas, generates and repairs SQL and runs approved queries read-only, with durable checkpoints and six-provider fallback.",
+      "A LangGraph agent that retrieves schemas, generates and repairs SQL, holds flagged queries for human approval and runs approved ones read-only, with six-provider fallback.",
     metrics: [
       {
         // Every count is the registry's; the policy corpus runs in four dialects
@@ -86,7 +86,7 @@ const PROJECTS = [
     slug: "tradepulse",
     tagline: "AI-assisted backtesting",
     detail:
-      "A copilot turns trading ideas into testable strategies; a test that triples future prices proves earlier results never change.",
+      "A copilot turns trading ideas into strategies; a test that triples future prices proves past results never change.",
     metrics: [
       {
         text: `Look-ahead canary + cash-conservation tests green (${formatDate(tradepulseCanary.date)})`,
@@ -158,16 +158,19 @@ export const resume = {
   },
   /**
    * The experience statement ("4+ years": 4 years and 1 month as of December
-   * 2026, the owner's figure; 2022 – 2024 at Linescripts, then Sevina) leads,
-   * with the brand role; the assistant's profile opens with this sentence.
+   * 2026, the owner's figure; Nov 2022 – Apr 2024 at Linescripts, then Sevina)
+   * leads, with the brand role; the assistant's profile opens with this
+   * sentence. The wording is the owner's résumé of 18 Dec 2026.
    */
   summary:
-    "Applied AI Engineer with 4+ years in software engineering, focused on generative AI since 2024. Shipped three products for legal and healthcare teams and built an open-source agent that checks SQL before it runs.",
+    "Applied AI Engineer with 4+ years in software engineering, focused on production generative AI since 2024. Builds LLM applications and healthcare products across retrieval, evaluation, backend APIs and AWS deployment.",
   /** Six groups, one line each in the PDF, of the terms AI Engineer postings search for. */
   skills: [
     {
       group: "AI engineering",
-      items: "Claude and OpenAI APIs, AI agents, LangGraph, RAG, tool calling, embeddings, LLM evaluation",
+      // Gemini runs this site's assistant; guardrails are DBWhisper's policy engine.
+      items:
+        "Claude, OpenAI and Gemini APIs, AI agents, LangGraph, RAG, hybrid retrieval, reranking, tool calling, embeddings, LLM evaluation, guardrails",
     },
     { group: "Languages", items: "Python, SQL, TypeScript, JavaScript, C#" },
     { group: "Frameworks", items: "FastAPI, Django REST Framework, NestJS, Next.js, React, React Native, .NET" },
@@ -179,27 +182,29 @@ export const resume = {
     {
       role: "AI/ML Engineer",
       org: "Sevina Technologies",
-      period: "2024 – present",
+      period: "Apr 2024 – present",
       place: "Ahmedabad",
       // The two Bench Discovery figures are documented, with sample, method and
       // date, in its case study's "Measured results" (content/flagship/bench-discovery.ts).
+      // The canary and rollback are its release record ("Web: … a canary verified
+      // live, and one-command rollback").
       points: [
-        "Designed and shipped Bench Discovery as the sole engineer: a multi-tenant legal review platform on AWS (FastAPI, Next.js) and a C# desktop app for offline redaction.",
-        "Built hybrid RAG (keyword search and pgvector) citing the exact page, row or paragraph; gave Claude read-only tools, isolated clients with PostgreSQL row-level security and budget-checked every model call.",
-        "Raised the share of evidence reaching the model from 60.7% to 88.8% on 200 LegalBench-RAG questions by adding document names and using Cohere on Amazon Bedrock to rerank 75 passages per query.",
-        "Made 1,467 pages searchable and citable in 17.5 minutes in an AWS GPU trial: workers read with PaddleOCR and help index, with a bounded wait when the encoder is busy.",
-        `Lead engineer for CareLTC (${USAGE.careltc.short}): worked directly with care staff to ship it on iOS and Android, and led NFC room check-ins and missed-round alerts (React Native, NestJS).`,
-        "Lead Sevina's AI team, which automated 45 electronic health record tasks with Playwright on AWS Lambda. Built SQL Server pipelines for clinical reports and nursing assessments.",
-        `Designed SignFlow and led its rollout to ${USAGE.signflow.sentence}. Secured patient documents with encryption, single-use signing links and timestamped PDF signatures.`,
+        "Designed and shipped Bench Discovery as the sole engineer: an AWS-hosted legal review platform with hybrid RAG, read-only Claude tools and source-linked answers, plus a C# Windows app for local redaction.",
+        "Raised the share of expert-marked evidence reaching the model from 60.7% to 88.8% on 200 public LegalBench-RAG questions by adding document names and reranking 75 candidates per query.",
+        "Made 1,467 pages searchable and citable in 17.5 minutes in an AWS GPU trial with PaddleOCR workers.",
+        "Implemented PostgreSQL row-level tenant isolation, budget checks before every model call, and release gates with containerized tests, live canary checks and rollback.",
+        `Lead engineer for CareLTC (${USAGE.careltc.short}), an internal platform for nursing-facility staff and administrators: ship NFC room check-ins and missed-round alerts on iOS and Android (React Native, NestJS).`,
+        `Designed SignFlow and led its internal rollout to ${USAGE.signflow.sentence} across business and administrative teams, with single-use signing links and signed, timestamped PDFs.`,
+        "Led the AI team's delivery of 45 electronic health record (EHR) automations with Playwright on AWS Lambda; built SQL Server pipelines for clinical reporting.",
       ],
     },
     {
       role: "Junior Python Developer",
       org: "Linescripts Software Pvt Ltd",
-      period: "2022 – 2024",
+      period: "Nov 2022 – Apr 2024",
       place: "Pune",
       points: [
-        "Developed Python applications and REST APIs for hospital management and e-commerce using Django.",
+        "Built hospital-management and e-commerce applications in Python and Django REST Framework: backend services, REST APIs, third-party integrations and responsive interfaces.",
       ],
     },
   ],
